@@ -1,0 +1,30 @@
+roles:
+  embedding:
+    timeout_s: 30
+    max_retries: 2
+    candidates:
+      - provider: gemini
+        model: gemini/gemini-embedding-001
+        dimensions: 768
+      - provider: nvidia_nim
+        model: nvidia_nim/nvidia/llama-3.2-nv-embedqa-1b-v2
+      - provider: local
+        model: BAAI/bge-small-en-v1.5
+
+  router_small:
+    timeout_s: 20
+    max_retries: 1
+    candidates:
+      - provider: kilo
+        model: openai/nvidia/nemotron-3.5-lightning:free
+      - provider: kilo
+        model: openai/kilo-auto/free
+
+  generator_large:
+    timeout_s: 60
+    max_retries: 1
+    candidates:
+      - provider: kilo
+        model: openai/nvidia/nemotron-3-ultra-550b-a55b:free
+      - provider: kilo
+        model: openai/kilo-auto/free
