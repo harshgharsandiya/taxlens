@@ -52,9 +52,9 @@ def generate_candidates(
         try:
             res = gateway.complete(
                 messages=[{"role": "user", "content": msg}],
-                model_role="router_small",
+                model_role="generator_large",
                 temperature=0.2,
-                max_tokens=300,
+                max_tokens=1024,
             )
             raw = res.content.strip()
             start, end = raw.find("{"), raw.rfind("}")

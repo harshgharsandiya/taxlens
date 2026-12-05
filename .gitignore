@@ -5,6 +5,7 @@
 
 # Raw data and model weights
 data/raw/
+data/sample/
 data/processed/
 *.pdf
 *.bin
