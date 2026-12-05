@@ -160,20 +160,26 @@ def ingest_directory(
                     extra={"extra_fields": {"file": doc.path.name, "error": str(exc)}},
                 )
 
+        # Deduplicate by chunk_id to prevent ChromaDB DuplicateIDError on repeated boilerplate
+        deduped: dict[str, ChunkData] = {}
+        for chunk in all_chunks:
+            deduped.setdefault(chunk.chunk_id, chunk)
+        unique_chunks = list(deduped.values())
+
         gateway = LLMGateway(cfg)
         collection = get_chroma_collection(cfg)
 
-        for start in range(0, len(all_chunks), batch_size):
-            batch = all_chunks[start : start + batch_size]
+        for start in range(0, len(unique_chunks), batch_size):
+            batch = unique_chunks[start : start + batch_size]
             embeddings = gateway.embed([c.embedding_text for c in batch])
             _upsert_chroma(collection, batch, embeddings)
             _upsert_postgres(batch, cfg.postgres_url)
 
-    total_tokens = sum(c.token_count for c in all_chunks)
-    avg_tokens = round(total_tokens / len(all_chunks), 2) if all_chunks else 0.0
+    total_tokens = sum(c.token_count for c in unique_chunks)
+    avg_tokens = round(total_tokens / len(unique_chunks), 2) if unique_chunks else 0.0
     stats = IngestStats(
         docs=len(docs),
-        chunks=len(all_chunks),
+        chunks=len(unique_chunks),
         avg_tokens=avg_tokens,
         failed_chunks=total_failed,
         time_taken_ms=timings.get("ingest_total_ms", 0.0),

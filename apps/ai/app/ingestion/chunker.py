@@ -58,9 +58,13 @@ def make_chunk_id(
     rule: str | None,
     split_index: int,
     text: str,
+    page_start: int = 0,
 ) -> str:
     """Compute a deterministic chunk ID."""
-    seed = f"{source_file}|{doc_type}|{section or ''}|{rule or ''}|{split_index}|{text[:250]}"
+    seed = (
+        f"{source_file}|{doc_type}|{section or ''}|{rule or ''}|"
+        f"{page_start}|{split_index}|{text}"
+    )
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
 
 
@@ -258,6 +262,7 @@ def chunk_pages(
                 rule=buf.rule,
                 split_index=idx,
                 text=piece,
+                page_start=buf.page_start,
             )
             chunks.append(
                 ChunkData(
