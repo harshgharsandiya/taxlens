@@ -53,7 +53,7 @@ FastAPI AI Service (apps/ai)
 
 | Config | Recall@5 | MRR | p95 Latency (ms) |
 | :--- | :---: | :---: | :---: |
-| Vector only (495 chunks, 26 unverified queries) | 0.8462 | 0.7112 | 1589.54 |
+| Vector only (1,938 chunks, 25 unverified queries) | 0.8800 | 0.7193 | 1234.26 |
 | BM25 only | _Phase 2_ | _Phase 2_ | _Phase 2_ |
 | Hybrid (RRF) | _Phase 2_ | _Phase 2_ | _Phase 2_ |
 | Hybrid + rerank | _Phase 2_ | _Phase 2_ | _Phase 2_ |
