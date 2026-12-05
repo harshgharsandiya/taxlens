@@ -1,7 +1,11 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+load_dotenv()
 
 
 class Settings(BaseSettings):
@@ -17,9 +21,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # LLM providers
-    nvidia_api_key: str = ""
-    gemini_api_key: str = ""
-    kilo_api_key: str = ""
+    nvidia_api_key: str = os.getenv("NVIDIA_API_KEY")
+    gemini_api_key: str = os.getenv("GEMINI_API_KEY")
+    kilo_api_key: str = os.getenv("KILO_API_KEY")
     kilo_base_url: str = "https://ai-gateway.kilo.ai/api/v1"
 
     # Databases
